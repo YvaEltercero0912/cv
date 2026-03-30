@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Alejandro Diaz //</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#a8ffe1",
+            secondary: "#ff51fa",
+            tertiary: "#f6ffc0",
+            background: "#0e0e0e",
+            surface: "#0e0e0e",
+            surfaceContainer: "#191919",
+            surfaceContainerLow: "#131313",
+            surfaceContainerHigh: "#1f1f1f",
+            surfaceContainerHighest: "#262626",
+            onBackground: "#ffffff",
+            onSurface: "#ffffff",
+            onSurfaceVariant: "#ababab",
+            outline: "#484848"
+          },
+          fontFamily: {
+            body: ["Space Grotesk", "sans-serif"],
+            headline: ["Space Grotesk", "sans-serif"],
+            label: ["Space Grotesk", "sans-serif"]
+          },
+          boxShadow: {
+            neon: "0 0 20px rgba(0,255,204,.16)",
+            neonPink: "0 0 20px rgba(255,81,250,.16)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #000;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 150px 150px;
+      font-family: "Space Grotesk", sans-serif;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .scanline {
+      width: 100%;
+      height: 2px;
+      background: rgba(246, 255, 192, 0.05);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      pointer-events: none;
+      animation: scan 8s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { top: -2%; }
+      100% { top: 100%; }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .glitch-text {
+      position: relative;
+      text-shadow:
+        0.05em 0 0 #ff51fa,
+        -0.05em -0.025em 0 #a8ffe1,
+        -0.025em 0.05em 0 #f6ffc0;
+      animation: glitch 1s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 14% {
+        text-shadow:
+          0.05em 0 0 #ff51fa,
+          -0.05em -0.025em 0 #a8ffe1,
+          -0.025em 0.05em 0 #f6ffc0;
+      }
+      15%, 49% {
+        text-shadow:
+          -0.05em -0.025em 0 #ff51fa,
+          0.025em 0.025em 0 #a8ffe1,
+          -0.05em -0.05em 0 #f6ffc0;
+      }
+      50%, 99% {
+        text-shadow:
+          0.025em 0.05em 0 #ff51fa,
+          0.05em 0 0 #a8ffe1,
+          0 -0.05em 0 #f6ffc0;
+      }
+      100% {
+        text-shadow:
+          -0.025em 0 0 #ff51fa,
+          -0.025em -0.025em 0 #a8ffe1,
+          -0.025em -0.05em 0 #f6ffc0;
+      }
+    }
+
+    .pulse-glow {
+      animation: pulse-glow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 5px rgba(168, 255, 225, 0.2); }
+      50% { box-shadow: 0 0 20px rgba(168, 255, 225, 0.5); }
+    }
+
+    .duotone-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .duotone-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(120%) brightness(80%);
+      display: block;
+    }
+
+    .duotone-container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, #ff00ff 0%, transparent 100%);
+      mix-blend-mode: lighten;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .duotone-container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(-135deg, #00ffcc 0%, transparent 100%);
+      mix-blend-mode: darken;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .skill-bar {
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .nav-link.active,
+    .bottom-link.active {
+      color: #00ffcc !important;
+      opacity: 1 !important;
+      transform: scale(1.06);
+    }
+
+    .nav-link.active {
+      background: rgba(0, 255, 204, 0.08);
+    }
+
+    .mobile-menu {
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-background text-onBackground overflow-x-hidden">
+  <div class="scanline"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-50 h-16 border-b border-[#00FFCC]/20 bg-black/80 backdrop-blur-xl shadow-[0_0_15px_rgba(0,255,204,0.1)]">
+    <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4 md:px-6">
+      <a href="#core" class="flex items-center gap-2 text-[#00FFCC]">
+        <span class="material-symbols-outlined text-2xl">terminal</span>
+        <h1 class="text-xl font-black tracking-tight md:text-2xl">Daniel Alejandro Diaz</h1>
+      </a>
+
+      <nav class="hidden items-center gap-3 md:flex">
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#core">Core</a>
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#services">Servicios</a>
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#xp">XP</a>
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#skills">Skills</a>
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#process">Proceso</a>
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#portfolio">Portfolio</a>
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#proof">Trust</a>
+        <a class="nav-link rounded px-3 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#a8ffe1]/70 transition" href="#drop">Drop</a>
+      </nav>
+
+      <button id="menuBtn" class="flex items-center justify-center text-[#00FFCC] md:hidden" aria-label="Abrir menú">
+        <span id="menuIcon" class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu absolute left-0 right-0 top-16 border-b border-[#00FFCC]/10 bg-black/95 px-4 py-4 shadow-xl md:hidden">
+      <nav class="flex flex-col gap-2">
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#core">Core</a>
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#services">Servicios</a>
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#xp">XP</a>
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#skills">Skills</a>
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#process">Proceso</a>
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#portfolio">Portfolio</a>
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#proof">Trust</a>
+        <a class="nav-link rounded px-3 py-3 text-sm font-bold uppercase tracking-[0.2em] text-[#a8ffe1]/70" href="#drop">Drop</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="backdrop" class="backdrop fixed inset-0 z-40 bg-black/50 md:hidden"></div>
+
+  <section class="fixed left-0 right-0 top-16 z-30 overflow-hidden border-y border-[#ff51fa]/20 bg-[#a900a9]/10 py-1">
+    <div class="marquee-track gap-8">
+      <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-[#ff51fa]">Live your truth // Break the matrix // Code with passion //</span>
+      <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-[#ff51fa]">Live your truth // Break the matrix // Code with passion //</span>
+      <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-[#ff51fa]">Live your truth // Break the matrix // Code with passion //</span>
+      <span class="text-[10px] font-bold uppercase tracking-[0.35em] text-[#ff51fa]">Live your truth // Break the matrix // Code with passion //</span>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl space-y-24 px-4 pb-28 pt-28 md:px-8 md:pb-24 lg:px-16">
+    <section id="core" class="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12 scroll-mt-28">
+      <div class="relative md:col-span-5">
+        <div class="duotone-container aspect-square border border-primary/20 bg-[#191919] shadow-neon">
+          <img
+            class="duotone-img"
+            src="img/WhatsApp Image 2026-03-22 at 7.25.58 PM.jpeg"
+            alt="Foto de perfil de Daniel Alejandro Diaz"
+          />
+          <div class="absolute left-4 top-4 z-10 h-6 w-6 border-l-2 border-t-2 border-primary"></div>
+          <div class="absolute right-4 top-4 z-10 h-6 w-6 border-r-2 border-t-2 border-primary"></div>
+          <div class="absolute bottom-4 left-4 z-10 h-6 w-6 border-b-2 border-l-2 border-primary"></div>
+          <div class="absolute bottom-4 right-4 z-10 h-6 w-6 border-b-2 border-r-2 border-primary"></div>
+        </div>
+        <div class="absolute -bottom-4 right-0 bg-[#d9fa00] px-4 py-2 text-sm font-black uppercase tracking-tight text-black md:-right-4">
+          Status: Available
+        </div>
+      </div>
+
+      <div class="space-y-8 md:col-span-7">
+        <div>
+          <span class="mb-2 block text-xs font-bold tracking-[0.35em] text-[#ff51fa]">// IDENTITY_MANIFESTO</span>
+          <h2 class="glitch-text text-4xl font-black leading-none tracking-tight sm:text-5xl md:text-7xl lg:text-8xl" id="heroName"></h2>
+          <p class="mt-4 text-lg tracking-tight text-primary md:text-xl" id="heroRole"></p>
+        </div>
+
+        <p class="max-w-2xl text-base leading-relaxed text-[#ababab] md:text-lg" id="heroDescription"></p>
+
+        <div id="heroStats" class="flex flex-wrap gap-4"></div>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a
+            href="https://wa.me/543816528028?text=Hola%20Daniel%2C%20vi%20tu%20portfolio%20y%20quiero%20hablar%20sobre%20un%20proyecto"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 bg-primary px-6 py-3 text-sm font-black uppercase tracking-[0.18em] text-black transition hover:scale-105"
+          >
+            <span>Hablemos por WhatsApp</span>
+            <span class="material-symbols-outlined text-base">north_east</span>
+          </a>
+
+          <a
+            href="#portfolio"
+            class="inline-flex items-center gap-3 border border-[#00FFCC]/25 bg-[#131313] px-6 py-3 text-sm font-black uppercase tracking-[0.18em] text-white transition hover:border-[#00FFCC]/50 hover:text-[#00FFCC]"
+          >
+            <span>Ver proyectos</span>
+            <span class="material-symbols-outlined text-base">grid_view</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="space-y-10 scroll-mt-28">
+      <div class="flex items-center gap-4">
+        <h3 class="text-3xl font-black uppercase tracking-tight italic md:text-4xl">SOLUCIONES_DIGITALES</h3>
+        <div class="h-px flex-1 bg-gradient-to-r from-primary to-transparent opacity-30"></div>
+      </div>
+      <div id="servicesGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4"></div>
+    </section>
+
+    <section id="xp" class="space-y-10 scroll-mt-28">
+      <div class="flex items-center gap-4">
+        <h3 class="text-3xl font-black uppercase tracking-tight italic md:text-4xl">TRAYECTORIA_LOG</h3>
+        <div class="h-px flex-1 bg-gradient-to-r from-primary to-transparent opacity-30"></div>
+      </div>
+      <div id="xpGrid" class="grid grid-cols-1 gap-8 lg:grid-cols-2"></div>
+    </section>
+
+    <section id="skills" class="space-y-10 scroll-mt-28">
+      <div class="flex items-center gap-4">
+        <h3 class="text-3xl font-black uppercase tracking-tight italic md:text-4xl">ARSENAL_TECH</h3>
+        <div class="h-px flex-1 bg-gradient-to-r from-secondary to-transparent opacity-30"></div>
+      </div>
+      <div id="skillsGrid" class="grid grid-cols-1 gap-12 md:grid-cols-3"></div>
+    </section>
+
+    <section id="process" class="space-y-10 scroll-mt-28">
+      <div class="flex items-center gap-4">
+        <h3 class="text-3xl font-black uppercase tracking-tight italic md:text-4xl">WORKFLOW_MODE</h3>
+        <div class="h-px flex-1 bg-gradient-to-r from-[#d9fa00] to-transparent opacity-30"></div>
+      </div>
+      <div id="processGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4"></div>
+    </section>
+
+    <section id="portfolio" class="space-y-10 scroll-mt-28">
+      <div class="flex items-center gap-4">
+        <h3 class="text-3xl font-black uppercase tracking-tight italic md:text-4xl">PORTFOLIO_GRID</h3>
+        <div class="h-px flex-1 bg-gradient-to-r from-[#d9fa00] to-transparent opacity-30"></div>
+      </div>
+      <div id="portfolioGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"></div>
+    </section>
+
+    <section id="proof" class="space-y-10 scroll-mt-28">
+      <div class="flex items-center gap-4">
+        <h3 class="text-3xl font-black uppercase tracking-tight italic md:text-4xl">TRUST_LAYER</h3>
+        <div class="h-px flex-1 bg-gradient-to-r from-secondary to-transparent opacity-30"></div>
+      </div>
+      <div id="proofGrid" class="grid grid-cols-1 gap-6 md:grid-cols-3"></div>
+    </section>
+
+    <section id="drop" class="relative overflow-hidden bg-[#050505] px-4 py-16 text-center scroll-mt-28 md:px-6 md:py-24">
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute top-1/4 h-px w-full bg-[#d9fa00]/20 animate-pulse"></div>
+        <div class="absolute bottom-1/4 h-px w-full bg-[#d9fa00]/20 animate-pulse"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-3xl space-y-8">
+        <h3 class="text-3xl font-black uppercase leading-none tracking-tight md:text-6xl">¿LISTO PARA DAR EL SALTO?</h3>
+        <p class="mx-auto max-w-2xl text-base text-[#ababab] md:text-lg">
+          Si necesitás una página web, un sistema o una solución digital para tu negocio, escribime. Trabajo en proyectos modernos, funcionales y pensados para resolver necesidades reales.
+        </p>
+
+        <a
+          id="ctaButton"
+          href="#"
+          class="pulse-glow inline-flex items-center gap-3 bg-primary px-8 py-4 text-lg font-black uppercase tracking-[0.2em] text-black transition hover:scale-105 md:px-12 md:py-6 md:text-2xl"
+        >
+          <span>¡CONECTEMOS!</span>
+          <span class="material-symbols-outlined">bolt</span>
+        </a>
+
+        <div id="socialLinks" class="flex flex-wrap items-center justify-center gap-6 pt-6"></div>
+
+        <div class="mx-auto grid max-w-2xl grid-cols-1 gap-4 pt-8 md:grid-cols-2">
+          <input
+            id="contactName"
+            type="text"
+            placeholder="Tu nombre"
+            class="border border-[#00FFCC]/15 bg-[#111] px-4 py-4 text-sm text-white outline-none transition placeholder:text-[#777] focus:border-[#00FFCC]/50"
+          />
+          <input
+            id="contactEmail"
+            type="email"
+            placeholder="Tu email"
+            class="border border-[#00FFCC]/15 bg-[#111] px-4 py-4 text-sm text-white outline-none transition placeholder:text-[#777] focus:border-[#00FFCC]/50"
+          />
+          <textarea
+            id="contactMessage"
+            placeholder="Contame qué proyecto querés hacer"
+            rows="5"
+            class="md:col-span-2 border border-[#00FFCC]/15 bg-[#111] px-4 py-4 text-sm text-white outline-none transition placeholder:text-[#777] focus:border-[#00FFCC]/50"
+          ></textarea>
+          <button
+            id="sendWhatsappBtn"
+            type="button"
+            class="md:col-span-2 inline-flex items-center justify-center gap-3 bg-primary px-8 py-4 text-sm font-black uppercase tracking-[0.2em] text-black transition hover:scale-[1.02]"
+          >
+            <span>Enviar consulta por WhatsApp</span>
+            <span class="material-symbols-outlined">send</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fixed bottom-0 left-0 right-0 z-50 border-t border-[#00FFCC]/20 bg-black/90 backdrop-blur-md md:hidden">
+    <div class="flex h-20 items-center justify-around px-2">
+      <a class="bottom-link flex flex-col items-center justify-center text-[#484848] opacity-70 transition" href="#core">
+        <span class="material-symbols-outlined">memory</span>
+        <span class="text-[10px] font-medium uppercase tracking-[0.2em]">Core</span>
+      </a>
+      <a class="bottom-link flex flex-col items-center justify-center text-[#484848] opacity-70 transition" href="#xp">
+        <span class="material-symbols-outlined">work</span>
+        <span class="text-[10px] font-medium uppercase tracking-[0.2em]">XP</span>
+      </a>
+      <a class="bottom-link flex flex-col items-center justify-center text-[#484848] opacity-70 transition" href="#skills">
+        <span class="material-symbols-outlined">bolt</span>
+        <span class="text-[10px] font-medium uppercase tracking-[0.2em]">Skills</span>
+      </a>
+      <a class="bottom-link flex flex-col items-center justify-center text-[#484848] opacity-70 transition" href="#portfolio">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="text-[10px] font-medium uppercase tracking-[0.2em]">Works</span>
+      </a>
+      <a class="bottom-link flex flex-col items-center justify-center text-[#484848] opacity-70 transition" href="#drop">
+        <span class="material-symbols-outlined">send</span>
+        <span class="text-[10px] font-medium uppercase tracking-[0.2em]">Drop</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const profileData = {
+      name: "Daniel Alejandro Diaz",
+      role: "Product Owner & Full Stack Developer",
+      email: "stremudev@gmail.com",
+      description: "Desarrollo páginas web, sistemas y soluciones digitales a medida para negocios que buscan verse mejor, trabajar más ordenados y crecer con herramientas modernas. Combino visión de producto, diseño funcional y desarrollo full stack para construir soluciones reales.",
+      stats: [
+        { label: "Localización", value: "Tucumán, Argentina" },
+        { label: "Enfoque", value: "PRODUCT + DEV", color: "primary" },
+        { label: "Estado", value: "DISPONIBLE", color: "tertiary" }
+      ],
+      socials: [
+        { label: "GitHub", href: "https://github.com/YvaEltercero0912" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/daniel-alejandro-diaz-0321392a6/" },
+        { label: "Instagram", href: "https://www.instagram.com/alexdiazok_22/?next=%2Fstremudev%2F" },
+        { label: "Email", href: "mailto:stremudev@gmail.com" }
+      ],
+      services: [
+        {
+          title: "LANDING PAGES",
+          icon: "web",
+          description: "Páginas modernas y enfocadas en mostrar tu servicio, captar clientes y comunicar mejor tu propuesta."
+        },
+        {
+          title: "SISTEMAS DE GESTIÓN",
+          icon: "dashboard",
+          description: "Desarrollo sistemas para turnos, administración, seguimiento interno y organización de procesos."
+        },
+        {
+          title: "DASHBOARDS",
+          icon: "insights",
+          description: "Paneles visuales para centralizar información importante y tomar decisiones con más claridad."
+        },
+        {
+          title: "SOLUCIONES A MEDIDA",
+          icon: "deployed_code",
+          description: "Si tu negocio necesita algo específico, puedo diseñar y desarrollar una solución pensada para ese caso."
+        }
+      ],
+      experience: [
+        {
+          years: "2025 - PRESENTE",
+          title: "Product Owner",
+          company: "StremuDev",
+          color: "primary",
+          icon: "target",
+          items: [
+            "Definición y priorización de funcionalidades según objetivos del negocio y necesidades del cliente.",
+            "Coordinación entre diseño, desarrollo y visión del producto para asegurar entregas claras y funcionales.",
+            "Seguimiento de mejoras continuas en sistemas web, enfocadas en experiencia de usuario, rendimiento y crecimiento del proyecto."
+          ]
+        },
+        {
+          years: "2025 - PRESENTE",
+          title: "Full Stack Developer",
+          company: "StremuDev",
+          color: "secondary",
+          icon: "code",
+          items: [
+            "Desarrollo de páginas web y sistemas a medida, priorizando funcionalidad, diseño moderno y rendimiento.",
+            "Implementación de interfaces dinámicas, responsivas y enfocadas en mejorar la experiencia del usuario.",
+            "Integración de frontend, backend y base de datos para construir soluciones completas, escalables y reales."
+          ]
+        }
+      ],
+      skills: [
+        {
+          title: "FRONT_END_OVERLOAD",
+          icon: "code",
+          color: "primary",
+          items: [
+            { name: "REACT / NEXT.JS", value: 98 },
+            { name: "PYTHON", value: 95 },
+            { name: "NODE.JS", value: 85 }
+          ]
+        },
+        {
+          title: "BACK_END_FORCE",
+          icon: "database",
+          color: "secondary",
+          items: [
+            { name: "MONGODB", value: 92 },
+            { name: "MYSQL", value: 100 }
+          ]
+        }
+      ],
+      process: [
+        {
+          title: "ANÁLISIS",
+          icon: "search",
+          description: "Entiendo el problema, el objetivo del negocio y las necesidades reales antes de desarrollar."
+        },
+        {
+          title: "ESTRATEGIA",
+          icon: "target",
+          description: "Defino una solución clara, priorizando funcionalidad, experiencia y resultado."
+        },
+        {
+          title: "DESARROLLO",
+          icon: "code",
+          description: "Construyo interfaces modernas, backend sólido y una solución completa conectada a base de datos."
+        },
+        {
+          title: "MEJORA CONTINUA",
+          icon: "autorenew",
+          description: "Acompaño ajustes, mejoras y nuevas funcionalidades para que el proyecto siga creciendo."
+        }
+      ],
+      portfolio: [
+        {
+          title: "MyTeamFit",
+          category: "FITNESS PLATFORM",
+          description: "Plataforma de entrenamiento pensada para profesores y alumnos, con planificación, seguimiento personalizado, perfiles y administración de rutinas en un solo sistema.",
+          problem: "La gestión de alumnos, profesores, planificaciones y seguimiento del progreso suele hacerse de forma desordenada, dificultando el control personalizado y la organización diaria.",
+          solution: "Desarrollé MyTeamFit como una plataforma de entrenamiento que centraliza usuarios, rutinas, perfiles y seguimiento, permitiendo una administración más clara y personalizada.",
+          result: "Un sistema más completo y funcional para organizar el trabajo entre profesor y alumno, mejorando la experiencia de uso y el control del progreso deportivo.",
+          tech: ["React", "Node.js", "MySQL"],
+          link: "",
+          status: "En desarrollo"
+        },
+        {
+          title: "Sistema de Turnos para Estética",
+          category: "WEB SYSTEM",
+          description: "Sistema orientado a ordenar reservas, administrar insumos y mejorar la organización interna del negocio con una interfaz moderna y clara.",
+          problem: "Muchos centros de estética manejan turnos, insumos y servicios de forma manual o con herramientas separadas, generando desorden y pérdida de tiempo.",
+          solution: "Creé un sistema web que reúne la reserva de turnos, la administración de insumos y la organización de servicios en una sola plataforma moderna y fácil de usar.",
+          result: "Una gestión más ágil, profesional y centralizada, optimizando la atención al cliente y mejorando la organización interna del negocio.",
+          tech: ["React", "HTML", "CSS", "JavaScript", "Node.js", "MongoDB"],
+          link: "https://esteticaprueba.vercel.app/",
+          status: "Online"
+        },
+        {
+          title: "Proyecto Odin",
+          category: "SISTEMA DE VENTAS",
+          description: "Sistema de ventas para comercios adaptable a distintos tipos de negocio, con estructura flexible para gestionar productos, ventas y operación diaria según las necesidades de cada rubro.",
+          problem: "Muchos comercios utilizan sistemas que no se adaptan a su rubro o dependen de métodos improvisados para registrar ventas y productos, lo que limita la operación diaria.",
+          solution: "Desarrollé Odin, un sistema de ventas adaptable a distintos tipos de negocio, con una estructura flexible para gestionar productos, ventas y flujos de trabajo según cada comercio.",
+          result: "Una solución más escalable y práctica para la gestión comercial, permitiendo ordenar procesos y adaptar el sistema a diferentes necesidades reales del mercado.",
+          tech: ["Python", "Tkinter", "MySQL"],
+          link: "",
+          status: "En desarrollo"
+        }
+      ],
+      proof: [
+        {
+          title: "ENFOQUE REAL",
+          text: "No desarrollo solo algo visual: busco que cada proyecto sea útil, funcional y alineado al objetivo del cliente."
+        },
+        {
+          title: "TRABAJO END TO END",
+          text: "Puedo encargarme de estrategia, interfaz, lógica, base de datos y puesta online de la solución."
+        },
+        {
+          title: "CONTACTO DIRECTO",
+          text: "Trabajo con comunicación clara, seguimiento del proyecto y foco en entregar una solución profesional."
+        }
+      ]
+    };
+
+    const heroName = document.getElementById("heroName");
+    const heroRole = document.getElementById("heroRole");
+    const heroDescription = document.getElementById("heroDescription");
+    const heroStats = document.getElementById("heroStats");
+    const servicesGrid = document.getElementById("servicesGrid");
+    const xpGrid = document.getElementById("xpGrid");
+    const skillsGrid = document.getElementById("skillsGrid");
+    const processGrid = document.getElementById("processGrid");
+    const portfolioGrid = document.getElementById("portfolioGrid");
+    const proofGrid = document.getElementById("proofGrid");
+    const socialLinks = document.getElementById("socialLinks");
+    const ctaButton = document.getElementById("ctaButton");
+
+    heroName.textContent = profileData.name;
+    heroRole.textContent = profileData.role;
+    heroDescription.textContent = profileData.description;
+    ctaButton.href = "https://wa.me/543816528028?text=Hola%20Daniel%2C%20vi%20tu%20portfolio%20y%20quiero%20contactarme%20con%20vos";
+    ctaButton.target = "_blank";
+    ctaButton.rel = "noopener noreferrer";
+
+    heroStats.innerHTML = profileData.stats.map((item, index) => {
+      const borderClass =
+        index === 1 ? "border-[#ff51fa]" :
+        index === 2 ? "border-[#d9fa00]" :
+        "border-[#00FFCC]";
+
+      const textClass =
+        index === 1 ? "text-[#ff51fa]/70" :
+        index === 2 ? "text-[#d9fa00]/70" :
+        "text-[#00FFCC]/70";
+
+      return `
+        <div class="border-l-4 ${borderClass} bg-[#191919] px-4 py-3">
+          <span class="block text-[10px] font-bold uppercase tracking-[0.25em] ${textClass}">${item.label}</span>
+          <span class="text-sm font-bold md:text-base">${item.value}</span>
+        </div>
+      `;
+    }).join("");
+
+    servicesGrid.innerHTML = profileData.services.map(service => `
+      <article class="border border-[#00FFCC]/15 bg-[#131313] p-6 transition duration-300 hover:border-[#00FFCC]/35 hover:bg-[#1a1a1a]">
+        <div class="mb-4 flex items-center gap-3 text-[#00FFCC]">
+          <span class="material-symbols-outlined">${service.icon}</span>
+          <span class="text-xs font-bold uppercase tracking-[0.25em]">${service.title}</span>
+        </div>
+        <p class="text-sm leading-relaxed text-[#ababab]">${service.description}</p>
+      </article>
+    `).join("");
+
+    xpGrid.innerHTML = profileData.experience.map((job) => {
+      const accent =
+        job.color === "secondary" ? "#ff51fa" :
+        job.color === "tertiary" ? "#d9fa00" :
+        "#00FFCC";
+
+      return `
+        <article class="group relative border-l bg-[#131313] p-6 transition duration-200 hover:bg-[#1f1f1f] md:p-8" style="border-color:${accent}33">
+          <div class="absolute right-0 top-0 p-4 opacity-10 transition group-hover:opacity-100">
+            <span class="material-symbols-outlined text-4xl" style="color:${accent}">${job.icon}</span>
+          </div>
+
+          <div class="mb-6">
+            <span class="text-[10px] font-bold tracking-[0.3em] text-[#d9fa00]">${job.years}</span>
+            <h4 class="mt-1 text-2xl font-bold">${job.title}</h4>
+            <p class="text-sm font-medium" style="color:${accent}">${job.company}</p>
+          </div>
+
+          <ul class="space-y-4 text-sm text-[#ababab]">
+            ${job.items.map(item => `
+              <li class="flex gap-2">
+                <span style="color:${accent}">▶</span>
+                <span>${item}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </article>
+      `;
+    }).join("");
+
+    skillsGrid.innerHTML = profileData.skills.map((group) => {
+      const accent =
+        group.color === "secondary" ? "#ff51fa" :
+        group.color === "tertiary" ? "#d9fa00" :
+        "#00FFCC";
+
+      return `
+        <article class="space-y-6">
+          <div class="flex items-center gap-2" style="color:${accent}">
+            <span class="material-symbols-outlined">${group.icon}</span>
+            <span class="text-xs font-bold tracking-[0.25em]">${group.title}</span>
+          </div>
+
+          <div class="space-y-6">
+            ${group.items.map(skill => `
+              <div class="space-y-2">
+                <div class="flex justify-between text-[11px] font-bold tracking-tight">
+                  <span>${skill.name}</span>
+                  <span style="color:${accent}">${skill.value}%</span>
+                </div>
+                <div class="h-1 w-full overflow-hidden bg-[#262626]">
+                  <div class="skill-bar h-full" data-value="${skill.value}" style="background:${accent}"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    processGrid.innerHTML = profileData.process.map(step => `
+      <article class="border border-[#d9fa00]/15 bg-[#131313] p-6 transition duration-300 hover:border-[#d9fa00]/35 hover:bg-[#1a1a1a]">
+        <div class="mb-4 flex items-center gap-3 text-[#d9fa00]">
+          <span class="material-symbols-outlined">${step.icon}</span>
+          <span class="text-xs font-bold uppercase tracking-[0.25em]">${step.title}</span>
+        </div>
+        <p class="text-sm leading-relaxed text-[#ababab]">${step.description}</p>
+      </article>
+    `).join("");
+
+    portfolioGrid.innerHTML = profileData.portfolio.map(project => `
+      <article class="group overflow-hidden border border-[#00FFCC]/15 bg-[#131313] transition duration-300 hover:-translate-y-1 hover:border-[#00FFCC]/40 hover:bg-[#1a1a1a]">
+        <div class="space-y-5 p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="mb-2 block text-[10px] font-bold uppercase tracking-[0.3em] text-[#d9fa00]">${project.category}</span>
+              <h4 class="text-xl font-black tracking-tight text-white">${project.title}</h4>
+            </div>
+            <span class="shrink-0 border border-[#ff51fa]/30 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff51fa]">
+              ${project.status}
+            </span>
+          </div>
+
+          <p class="text-sm leading-relaxed text-[#ababab]">
+            ${project.description}
+          </p>
+
+          <div class="space-y-3 border border-[#ffffff08] bg-[#101010] p-4">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-[0.24em] text-[#00FFCC]/70">Problema</span>
+              <p class="mt-1 text-sm text-[#cfcfcf]">${project.problem}</p>
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-[0.24em] text-[#ff51fa]/70">Solución</span>
+              <p class="mt-1 text-sm text-[#cfcfcf]">${project.solution}</p>
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-[0.24em] text-[#d9fa00]/70">Resultado</span>
+              <p class="mt-1 text-sm text-[#cfcfcf]">${project.result}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${project.tech.map(item => `
+              <span class="bg-[#191919] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#00FFCC] border border-[#00FFCC]/10">
+                ${item}
+              </span>
+            `).join("")}
+          </div>
+
+          ${project.link ? `
+            <a
+              href="${project.link}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-white transition hover:text-[#00FFCC]"
+            >
+              <span>Ver proyecto</span>
+              <span class="material-symbols-outlined text-base">north_east</span>
+            </a>
+          ` : `
+            <span class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-[#666]">
+              <span>Próximamente</span>
+              <span class="material-symbols-outlined text-base">schedule</span>
+            </span>
+          `}
+        </div>
+      </article>
+    `).join("");
+
+    proofGrid.innerHTML = profileData.proof.map(item => `
+      <article class="border border-[#ff51fa]/15 bg-[#131313] p-6 transition duration-300 hover:border-[#ff51fa]/35 hover:bg-[#1a1a1a]">
+        <h4 class="mb-3 text-lg font-black uppercase tracking-tight text-white">${item.title}</h4>
+        <p class="text-sm leading-relaxed text-[#ababab]">${item.text}</p>
+      </article>
+    `).join("");
+
+    socialLinks.innerHTML = profileData.socials.map(link => `
+      <a
+        href="${link.href}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-bold uppercase tracking-[0.3em] text-primary transition hover:text-secondary"
+      >
+        ${link.label}
+      </a>
+    `).join("");
+
+    const menuBtn = document.getElementById("menuBtn");
+    const menuIcon = document.getElementById("menuIcon");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const backdrop = document.getElementById("backdrop");
+    const menuLinks = mobileMenu.querySelectorAll("a");
+    const contactName = document.getElementById("contactName");
+    const contactEmail = document.getElementById("contactEmail");
+    const contactMessage = document.getElementById("contactMessage");
+    const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
+
+    function closeMenu() {
+      mobileMenu.classList.remove("open");
+      backdrop.classList.remove("open");
+      menuIcon.textContent = "menu";
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function openMenu() {
+      mobileMenu.classList.add("open");
+      backdrop.classList.add("open");
+      menuIcon.textContent = "close";
+      document.body.classList.add("overflow-hidden");
+    }
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.contains("open");
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    backdrop.addEventListener("click", closeMenu);
+    menuLinks.forEach(link => link.addEventListener("click", closeMenu));
+
+    sendWhatsappBtn.addEventListener("click", () => {
+      const name = contactName.value.trim();
+      const email = contactEmail.value.trim();
+      const message = contactMessage.value.trim();
+
+      const text = `Hola Daniel, quiero hacer una consulta.%0A%0A` +
+        `Nombre: ${name || "-"}%0A` +
+        `Email: ${email || "-"}%0A` +
+        `Proyecto: ${message || "-"}`;
+
+      window.open(`https://wa.me/543816528028?text=${text}`, "_blank");
+    });
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const allNavLinks = [...document.querySelectorAll(".nav-link"), ...document.querySelectorAll(".bottom-link")];
+
+    function setActiveLink(id) {
+      allNavLinks.forEach(link => {
+        const active = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("active", active);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (visible) {
+        setActiveLink(visible.target.id);
+      }
+    }, {
+      threshold: [0.25, 0.5, 0.75],
+      rootMargin: "-20% 0px -45% 0px"
+    });
+
+    sections.forEach(section => observer.observe(section));
+    setActiveLink("core");
+
+    const skillObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll(".skill-bar");
+          bars.forEach(bar => {
+            bar.style.width = `${bar.dataset.value}%`;
+          });
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    const skillsSection = document.getElementById("skills");
+    skillObserver.observe(skillsSection);
+  </script>
+</body>
+</html>
